@@ -28,11 +28,11 @@ public class Order {
     private String customerPhone;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "order_type", nullable = false, length = 20)
+    @Column(name = "order_type", nullable = false, length = 20, columnDefinition = "VARCHAR(20)")
     private OrderType orderType;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 20)
+    @Column(nullable = false, length = 20, columnDefinition = "VARCHAR(20)")
     private OrderStatus status;
 
     @Column(name = "total_amount", nullable = false, precision = 10, scale = 2)
