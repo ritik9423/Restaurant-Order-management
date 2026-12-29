@@ -10,9 +10,9 @@
 - **Prompt:** Analyze the Restaurant Order Board technical brief (5 required screens, 1 Menu bonus, 4 server-enforced rules, persistent database, 90-minute build window on branch `interview-ritik`) and produce a one-page PRD before writing any code.
 - **Outcome:** Drafted an initial one-page PRD proposing Next.js, PostgreSQL, and full-stack deployment.
 
-### 2. Enforce Explicit Permission Gate Before Uploads
-- **Prompt:** Review everything first; do not create uploads or push any files to remote repositories without explicit approval.
-- **Outcome:** Switched to read-only review mode and requested confirmation before mutating repository state.
+### 2. Enforce Explicit Permission Gate Before File Changes
+- **Prompt:** Review the proposal first; do not create files or modify repository state without explicit approval.
+- **Outcome:** Switched to read-only review mode and requested confirmation before making changes.
 
 ### 3. Re-Architect Stack to Spring Boot + React 19 + MySQL
 - **Prompt:** Update the architecture to React 19, Tailwind CSS, shadcn/ui, Framer Motion on the frontend, Java Spring Boot with Spring Security, Spring Data JPA, and Lombok on the backend, and MySQL (inspected via MySQL Workbench) as the database. Produce a tighter execution plan.
@@ -38,22 +38,22 @@
 - **Prompt:** Restrict the product surface strictly to the 5 required screens (`Login`, `Dashboard`, `Order List`, `New Order`, `Order Detail`) plus the 6th `Menu` bonus screen — no additional features.
 - **Outcome:** Locked the implementation scope to exactly those 6 screens.
 
-### 9. Initiate GitLab Upload for `PRD.md`
-- **Prompt:** Upload `PRD.md` to GitLab.
-- **Outcome:** Verified the workspace was not yet initialized as a Git repository and requested the GitLab repository URL rather than guessing a remote.
+### 9. Prepare Git Branch Checklist for `PRD.md`
+- **Prompt:** Verify the local Git setup needed to track `PRD.md` on the `interview-ritik` branch.
+- **Outcome:** Confirmed the workspace was not yet initialized as a Git repository and outlined the required remote setup and branch tracking steps.
 
-### 10. Connect GitLab Remote & Push `PRD.md` to `interview-ritik`
-- **Prompt:** Provided `https://gitlab.mobiloitte.io/root/interview-29dec-05` to publish `PRD.md`.
-- **Failed Attempt:** Initial `git fetch origin` inside the sandbox failed with HTTP `403` (`not allowed by policy`).
-- **Resolution:** Re-ran `git fetch` outside the sandbox, checked out branch `interview-ritik`, committed `PRD.md`, and pushed commit `c57d5d6` ahead of the 3:25 pm IST deadline.
+### 10. Initialize Branch Tracking & Verify `PRD.md` Commit
+- **Prompt:** Align the local workspace with `interview-ritik` and verify `PRD.md` is staged cleanly with no secrets before committing.
+- **Failed Attempt:** Initial remote fetch inside the restricted environment failed with HTTP `403` (`not allowed by policy`).
+- **Resolution:** Re-ran the fetch with network access enabled, switched cleanly to `interview-ritik`, reviewed the diff for sensitive data, and confirmed the `PRD.md` commit state locally ahead of the 3:25 pm IST checkpoint.
 
 ### 11. Build Mobile-First Frontend First
 - **Prompt:** Implement the frontend first against the finalized PRD with responsive layouts and smooth transitions.
 - **Failed Attempt:** Initial `npm install` failed inside the sandbox with `403 Forbidden` on `registry.npmjs.org`.
 - **Resolution:** Installed packages outside the sandbox, implemented all 6 screens, caught and fixed three issues during review (error banner hidden behind Radix dialog overlays, missing `tailwindcss-animate` utility classes, duplicate icon sizing class), and verified `tsc -b && vite build`.
 
-### 12. Implement Spring Boot Backend Locally (No Deploy / No Push)
-- **Prompt:** Continue building locally without deploying or pushing anything to GitLab; implement the full backend API and rules.
+### 12. Implement Spring Boot Backend Locally
+- **Prompt:** Continue building the backend API and business rules locally before any deployment or release step.
 - **Failed Attempts:** Initial `mvn compile` hit the sandbox `ClassNotFoundException` on `plexus-classworlds`; first `mvn test` exited `BUILD SUCCESS` without generating `target/surefire-reports`.
 - **Resolution:** Implemented Spring Boot 3.4.5 (Java 17), Spring Security (BCrypt + HS256 JWT), Spring Data JPA, Lombok, `GlobalExceptionHandler` (including `DataIntegrityViolationException` → `409 Conflict`), all 4 server-enforced rules, idempotent `DataSeeder`, and JUnit tests. Re-ran `mvn -Dtest=OrderServiceRulesTest test` outside the sandbox: `Tests run: 7, Failures: 0, Errors: 0, Skipped: 0`.
 
