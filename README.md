@@ -73,7 +73,7 @@ To point at a hosted backend URL, set `VITE_API_BASE_URL` in `frontend/.env` (se
 - **Frontend routes:** `/`, `/login`, `/orders`, `/orders/new`, `/menu` all return **`HTTP 200`**.
 
 ## What Is Unfinished / Notes
-- **Backend deployment:** Frontend is live on Vercel (`https://frontend-3rhj.vercel.app/login`). Spring Boot + MySQL 8.0 are running locally for the live demo and ready for cloud deployment (`backend/Dockerfile` + MySQL & optional `postgres` Aurora RDS profiles included; `VITE_API_BASE_URL`, `DB_URL`, `ALLOWED_ORIGINS`, and `JWT_SECRET` are all env-configurable).
+- **Backend & DB deployment note:** Frontend is live on Vercel (`https://frontend-3rhj.vercel.app/login`). Hosting the MySQL 8.0 backend on a completely free tier (without entering card details) hit platform limits: **Aiven** has discontinued its free MySQL plan, **Render** does not include a built-in free managed MySQL database (requiring an external host such as TiDB Cloud Starter), and the available **AWS** RDS cluster was Aurora PostgreSQL rather than MySQL (with no new card-backed instance created per task rules). The full Spring Boot + Flyway + MySQL 8.0 backend is verified locally (`31` tests, Swagger UI) and includes a production `backend/Dockerfile` plus an optional `postgres` profile ready for cloud hosting.
 - **`DELETE` endpoints:** Intentionally omitted to preserve order audit integrity and stay within the 5+1 screen scope.
 - **`frontend/package-lock.json`:** Still holds a lock entry from the earlier install before `vite.config.ts` was simplified; refreshing with `npm install` cleans it up.
 - **Out of scope:** Online payments, SMS/email/WhatsApp alerts, maps/driver tracking, KOT printing, inventory, signup/password reset, WebSockets.
