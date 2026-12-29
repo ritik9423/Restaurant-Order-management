@@ -4,7 +4,7 @@ Mobile-friendly restaurant order management app for tracking orders from **Place
 
 - **Owner:** Ritik Kumar
 - **Branch:** `interview-ritik`
-- **Public Link:** *(Not deployed yet — running locally on `http://127.0.0.1:5173` and `http://localhost:8080`. Frontend is env-configured via `VITE_API_BASE_URL` for Vercel/Netlify; see **What Is Unfinished** below.)*
+- **Public Link (Frontend):** https://frontend-3rhj.vercel.app/login *(deployed on Vercel; backend API & MySQL 8.0 run locally on `http://localhost:8080` for the live demo — configurable via `VITE_API_BASE_URL`)*
 
 ## Tech Stack
 - **Frontend (`frontend/`):** React 19, Vite 8 (`resolve.tsconfigPaths: true`), TanStack Start & TanStack Router, TypeScript, Tailwind CSS v4, shadcn/ui (Radix primitives), Motion (`motion`), Sonner, Lucide Icons
@@ -73,7 +73,7 @@ To point at a hosted backend URL, set `VITE_API_BASE_URL` in `frontend/.env` (se
 - **Frontend routes:** `/`, `/login`, `/orders`, `/orders/new`, `/menu` all return **`HTTP 200`**.
 
 ## What Is Unfinished / Notes
-- **Public deployment:** Not deployed yet (local-only per build plan). Because a frontend-only deployment still requires a reachable backend/MySQL instance for reviewers, the full live app is ready to demo from localhost (and `VITE_API_BASE_URL` / `DB_URL` / `ALLOWED_ORIGINS` / `JWT_SECRET` are all env-configurable for cloud hosting).
+- **Backend deployment:** Frontend is live on Vercel (`https://frontend-3rhj.vercel.app/login`). Spring Boot + MySQL 8.0 are running locally for the live demo and ready for cloud deployment (`backend/Dockerfile` + MySQL & optional `postgres` Aurora RDS profiles included; `VITE_API_BASE_URL`, `DB_URL`, `ALLOWED_ORIGINS`, and `JWT_SECRET` are all env-configurable).
 - **`DELETE` endpoints:** Intentionally omitted to preserve order audit integrity and stay within the 5+1 screen scope.
 - **`frontend/package-lock.json`:** Still holds a lock entry from the earlier install before `vite.config.ts` was simplified; refreshing with `npm install` cleans it up.
 - **Out of scope:** Online payments, SMS/email/WhatsApp alerts, maps/driver tracking, KOT printing, inventory, signup/password reset, WebSockets.
