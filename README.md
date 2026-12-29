@@ -4,7 +4,10 @@ Mobile-friendly restaurant order management app for tracking orders from **Place
 
 - **Owner:** Ritik Kumar
 - **Branch:** `interview-ritik`
-- **Public Link (Frontend):** https://frontend-3rhj.vercel.app/login *(deployed on Vercel; backend API & MySQL 8.0 run locally on `http://localhost:8080` for the live demo — configurable via `VITE_API_BASE_URL`)*
+- **Public Link (Frontend — Vercel):** https://frontend-3rhj.vercel.app/login
+- **Public API (Backend — Render Docker):** https://restaurant-order-management-jf8f.onrender.com
+- **Live Swagger UI:** https://restaurant-order-management-jf8f.onrender.com/swagger-ui.html
+- **Hosted Database:** TiDB Cloud Starter (MySQL-compatible, Flyway `V1__init_schema.sql`, `9` seeded orders)
 
 ## Tech Stack
 - **Frontend (`frontend/`):** React 19, Vite 8 (`resolve.tsconfigPaths: true`), TanStack Start & TanStack Router, TypeScript, Tailwind CSS v4, shadcn/ui (Radix primitives), Motion (`motion`), Sonner, Lucide Icons
@@ -73,7 +76,7 @@ To point at a hosted backend URL, set `VITE_API_BASE_URL` in `frontend/.env` (se
 - **Frontend routes:** `/`, `/login`, `/orders`, `/orders/new`, `/menu` all return **`HTTP 200`**.
 
 ## What Is Unfinished / Notes
-- **Backend & DB deployment note:** Frontend is live on Vercel (`https://frontend-3rhj.vercel.app/login`). Hosting the MySQL 8.0 backend on a completely free tier (without entering card details) hit platform limits: **Aiven** has discontinued its free MySQL plan, **Render** does not include a built-in free managed MySQL database (requiring an external host such as TiDB Cloud Starter), and the available **AWS** RDS cluster was Aurora PostgreSQL rather than MySQL (with no new card-backed instance created per task rules). The full Spring Boot + Flyway + MySQL 8.0 backend is verified locally (`31` tests, Swagger UI) and includes a production `backend/Dockerfile` plus an optional `postgres` profile ready for cloud hosting.
+- **Deployment status:** Full stack is live on free-tier services with zero card details: **Vercel** (frontend), **Render Docker** (Spring Boot backend), and **TiDB Cloud Starter** (MySQL-compatible hosted database with Flyway migrations and seeded demo data). *(Note: Render Free instances spin down after inactivity, so the first request after idle may take ~50s to wake up.)*
 - **`DELETE` endpoints:** Intentionally omitted to preserve order audit integrity and stay within the 5+1 screen scope.
 - **`frontend/package-lock.json`:** Still holds a lock entry from the earlier install before `vite.config.ts` was simplified; refreshing with `npm install` cleans it up.
 - **Out of scope:** Online payments, SMS/email/WhatsApp alerts, maps/driver tracking, KOT printing, inventory, signup/password reset, WebSockets.
