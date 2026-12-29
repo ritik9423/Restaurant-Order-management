@@ -8,7 +8,7 @@ Mobile-friendly restaurant order management app for tracking orders from **Place
 
 ## Tech Stack
 - **Frontend (`frontend/`):** React 19, Vite 8 (`resolve.tsconfigPaths: true`), TanStack Start & TanStack Router, TypeScript, Tailwind CSS v4, shadcn/ui (Radix primitives), Motion (`motion`), Sonner, Lucide Icons
-- **Backend (`backend/`):** Java 17, Spring Boot 3.4.5, Spring Security (BCrypt + stateless HS256 JWT Bearer), Spring Data JPA (Hibernate), Lombok, Bean Validation, Springdoc OpenAPI / Swagger UI (`2.8.6`)
+- **Backend (`backend/`):** Java 17, Spring Boot 3.4.5, Spring Security (BCrypt + stateless HS256 JWT Bearer), Spring Data JPA (Hibernate), **Flyway** (`V1__init_schema.sql`), Lombok, Bean Validation, Springdoc OpenAPI / Swagger UI (`2.8.6`)
 - **Database:** MySQL 8.0 (`restaurant_order_db` — inspect tables and data in **MySQL Workbench**)
 
 ## Screens Implemented
