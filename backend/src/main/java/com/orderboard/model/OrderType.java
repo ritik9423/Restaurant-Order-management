@@ -6,7 +6,8 @@ import lombok.Getter;
 public enum OrderType {
     DINE_IN(20),
     TAKEAWAY(30),
-    DELIVERY(45);
+    DELIVERY(45),
+    BULK(90);
 
     private final int limitMinutes;
 

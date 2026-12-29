@@ -32,8 +32,8 @@ describe("order rules", () => {
     expect(statusOf(() => assertCanEditTotal("MANAGER", 100))).toBeNull();
   });
 
-  it("flags late orders at 20 / 30 / 45 minutes until they are ready", () => {
-    const at = (orderType: "DINE_IN" | "TAKEAWAY" | "DELIVERY", mins: number, status = "PLACED" as const) =>
+  it("flags late orders at 20 / 30 / 45 / 90 minutes until they are ready", () => {
+    const at = (orderType: "DINE_IN" | "TAKEAWAY" | "DELIVERY" | "BULK", mins: number, status = "PLACED" as const) =>
       computeLate({ orderType, status, placedAt: 0 }, mins * MIN).isLate;
     expect(at("DINE_IN", 20)).toBe(false);
     expect(at("DINE_IN", 21)).toBe(true);
@@ -41,6 +41,8 @@ describe("order rules", () => {
     expect(at("TAKEAWAY", 31)).toBe(true);
     expect(at("DELIVERY", 45)).toBe(false);
     expect(at("DELIVERY", 46)).toBe(true);
+    expect(at("BULK", 90)).toBe(false);
+    expect(at("BULK", 91)).toBe(true);
     expect(computeLate({ orderType: "DINE_IN", status: "READY", placedAt: 0 }, 90 * MIN).isLate).toBe(false);
     expect(computeLate({ orderType: "DINE_IN", status: "PREPARING", placedAt: 0 }, 90 * MIN).isLate).toBe(true);
   });

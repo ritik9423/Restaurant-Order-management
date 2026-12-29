@@ -11,6 +11,7 @@ export const TYPE_LABEL: Record<OrderType, string> = {
   DINE_IN: "Dine-in",
   TAKEAWAY: "Takeaway",
   DELIVERY: "Delivery",
+  BULK: "Bulk",
 };
 
 const inr = new Intl.NumberFormat("en-IN", {

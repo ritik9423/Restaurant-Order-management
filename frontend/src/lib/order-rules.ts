@@ -2,16 +2,17 @@
 // this module mirrors them so the frontend-only build behaves the same way.
 
 export type Role = "MANAGER" | "COUNTER_STAFF";
-export type OrderType = "DINE_IN" | "TAKEAWAY" | "DELIVERY";
+export type OrderType = "DINE_IN" | "TAKEAWAY" | "DELIVERY" | "BULK";
 export type OrderStatus = "PLACED" | "PREPARING" | "READY" | "HANDED_OVER";
 
 export const STATUS_FLOW: readonly OrderStatus[] = ["PLACED", "PREPARING", "READY", "HANDED_OVER"];
-export const ORDER_TYPES: readonly OrderType[] = ["DINE_IN", "TAKEAWAY", "DELIVERY"];
+export const ORDER_TYPES: readonly OrderType[] = ["DINE_IN", "TAKEAWAY", "DELIVERY", "BULK"];
 
 export const LATE_LIMIT_MINUTES: Record<OrderType, number> = {
   DINE_IN: 20,
   TAKEAWAY: 30,
   DELIVERY: 45,
+  BULK: 90,
 };
 
 export class ApiError extends Error {

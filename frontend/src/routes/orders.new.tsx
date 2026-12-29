@@ -118,7 +118,7 @@ function NewOrder({ db }: ShellCtx) {
             </div>
             <fieldset className="mt-5">
               <legend className="mb-2 text-sm font-medium">Order type</legend>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                 {ORDER_TYPES.map((t) => {
                   const Icon = TYPE_ICON[t];
                   const on = type === t;

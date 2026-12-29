@@ -1,4 +1,4 @@
-import { Bike, Clock, Flame, ShoppingBag, UtensilsCrossed, type LucideIcon } from "lucide-react";
+import { Bike, Boxes, Clock, Flame, ShoppingBag, UtensilsCrossed, type LucideIcon } from "lucide-react";
 
 import { duration, STATUS_LABEL, TYPE_LABEL } from "@/lib/format";
 import type { LateInfo, OrderStatus, OrderType } from "@/lib/order-rules";
@@ -40,6 +40,7 @@ export const TYPE_ICON: Record<OrderType, LucideIcon> = {
   DINE_IN: UtensilsCrossed,
   TAKEAWAY: ShoppingBag,
   DELIVERY: Bike,
+  BULK: Boxes,
 };
 
 export function TypeTag({ type, className }: { type: OrderType; className?: string }) {

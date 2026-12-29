@@ -32,7 +32,7 @@ const DEMO = [
 ];
 
 const POINTS = [
-  { icon: Timer, title: "Every order on the clock", body: "Dine-in 20 min, takeaway 30, delivery 45. Late ones light up." },
+  { icon: Timer, title: "Every order on the clock", body: "Dine-in 20 min, takeaway 30, delivery 45, bulk 90. Late ones light up." },
   { icon: ShieldCheck, title: "Roles that hold", body: "Managers approve preparation and totals. Counter staff run the pass." },
   { icon: Flame, title: "No skipped steps", body: "Placed, preparing, ready, handed over — always in that order." },
 ];

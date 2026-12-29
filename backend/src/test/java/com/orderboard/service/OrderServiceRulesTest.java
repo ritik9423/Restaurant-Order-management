@@ -145,12 +145,16 @@ class OrderServiceRulesTest {
         Order okDineIn = makeOrder(OrderStatus.PLACED, OrderType.DINE_IN, now.minus(19, ChronoUnit.MINUTES));
         Order lateTakeaway = makeOrder(OrderStatus.PREPARING, OrderType.TAKEAWAY, now.minus(31, ChronoUnit.MINUTES));
         Order lateDelivery = makeOrder(OrderStatus.PREPARING, OrderType.DELIVERY, now.minus(46, ChronoUnit.MINUTES));
+        Order okBulk = makeOrder(OrderStatus.PREPARING, OrderType.BULK, now.minus(89, ChronoUnit.MINUTES));
+        Order lateBulk = makeOrder(OrderStatus.PLACED, OrderType.BULK, now.minus(91, ChronoUnit.MINUTES));
         Order readyOldDelivery = makeOrder(OrderStatus.READY, OrderType.DELIVERY, now.minus(60, ChronoUnit.MINUTES));
 
         assertTrue(orderMapper.isLate(lateDineIn, now));
         assertFalse(orderMapper.isLate(okDineIn, now));
         assertTrue(orderMapper.isLate(lateTakeaway, now));
         assertTrue(orderMapper.isLate(lateDelivery, now));
+        assertFalse(orderMapper.isLate(okBulk, now));
+        assertTrue(orderMapper.isLate(lateBulk, now));
         assertFalse(orderMapper.isLate(readyOldDelivery, now));
     }
 }
